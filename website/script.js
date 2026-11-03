@@ -14,7 +14,15 @@ const authFormEmail = document.getElementById("auth-form-email");
 const authFormPassword = document.getElementById("auth-form-password");
 const authFormStatus = document.getElementById("auth-form-status");
 
-const logoutButton = document.getElementById("logout-btn");
+const registerOptionSwitch = document.querySelectorAll(".register_option-switch");
+const registers = document.querySelectorAll(".registration");
+registerOptionSwitch.forEach((e)=>{
+    e.addEventListener("click", (event)=>{
+        registers.forEach((r)=>{
+            r.classList.toggle("hidden");
+        })
+    })
+})
 
 document.addEventListener("DOMContentLoaded", async (event) => {
     const {data: sessionData} = await db.auth.getSession();
@@ -30,11 +38,6 @@ document.addEventListener("DOMContentLoaded", async (event) => {
     }
 })
 
-if(logoutButton){
-    logoutButton.addEventListener("click", async () => {
-        logoutUser();
-    })
-}
 if (regForm) {
     regForm.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -48,16 +51,6 @@ if(authForm){
     });
 }
 
-
-async function logoutUser(){
-    const { error } = await db.auth.signOut();
-    if (error) {
-        console.error("ошибка:", error);
-        return;
-    }
-    console.log("пользователь вышел");
-    window.location.href = "index.html";
-}
 async function registerUser(){
     //Тут пихается авторизация в базовую таблицу Users, для прятанья пароля.
     //Плюс оно автоматически проверяет если такой пользователь уже есть.

@@ -2,6 +2,33 @@
     padding: 0;
     margin: 0;
 }
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: antiquewhite;
+}
+
+#register-menu{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+.registration{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: rgb(255, 253, 253);
+    border-radius: 10px;
+    padding: 20px;
+    gap: 10px;
+    
+    width: 300px;
+}
+.register_option-switch{
+    color:rgb(11, 29, 226);
+    text-decoration: underline;
+}
 
 header{
     padding: 20px;
@@ -65,4 +92,12 @@ button{
     gap: 10px;
     margin-bottom: 20px;
     max-width: 300px;
+}
+
+
+
+
+
+.hidden{
+    display: none;
 }

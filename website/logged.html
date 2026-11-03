@@ -4,14 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Вы успешно вошли в систему</h1>
-    <p id="user-email"></p>
-    <button id="logout-btn">Выход</button>
+    <div id="register-menu">
+        <div id="user-menu-info_stats" class="registration">
+            <h3>Информация о пользователе</h3>
+            <p id="user-menu-info_stats_status"></p>
+            <p id="user-menu-info_stats_email"></p>
+            <p id="user-menu-info_stats_uid"></p>
+            <button id="logout-btn">Выход</button>
+        </div>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script type="module" src="script.js"></script>
     <script type="module" src="script-log-test.js"></script>
 </body>
 </html>
