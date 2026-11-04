@@ -90,11 +90,18 @@ async function registerUser(){
 async function authenticateUser(){
     const email = authFormEmail.value.trim();
     const password = authFormPassword.value;
+
+    const {data: userData, error: userError} = await db.from("users").select("email").eq("email", email).maybeSingle();
+    if(!userData){
+        console.error("ошибка:", userError);
+        authFormStatus.textContent = "Такого пользователя не существует";
+        return;
+    }
+
     const { data, error } = await db.auth.signInWithPassword({
         email: email,
         password: password
     })
-
     if(error){
         console.error("ошибка входа:", error);
         if(error.message.includes("Invalid login credentials")){
