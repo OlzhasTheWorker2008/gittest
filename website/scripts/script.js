@@ -23,7 +23,6 @@ registerOptionSwitch.forEach((e)=>{
         })
     })
 })
-
 document.addEventListener("DOMContentLoaded", async (event) => {
     const {data: sessionData} = await db.auth.getSession();
     if(!sessionData){
@@ -91,12 +90,12 @@ async function authenticateUser(){
     const email = authFormEmail.value.trim();
     const password = authFormPassword.value;
 
-    const {data: userData, error: userError} = await db.from("users").select("email").eq("email", email).maybeSingle();
-    if(!userData){
-        console.error("ошибка:", userError);
-        authFormStatus.textContent = "Такого пользователя не существует";
-        return;
-    }
+    // const {data: userData, error: userError} = await db.from("users").select("email").eq("email", email).maybeSingle();
+    // if(!userData){
+    //     console.error("ошибка:", userError);
+    //     authFormStatus.textContent = "Такого пользователя не существует";
+    //     return;
+    // }
 
     const { data, error } = await db.auth.signInWithPassword({
         email: email,

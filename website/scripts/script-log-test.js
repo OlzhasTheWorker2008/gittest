@@ -1,9 +1,11 @@
 import { db } from "./script.js";
 
 const emailInfo = document.getElementById("user-menu-info_stats_email");
+const roleInfo = document.getElementById("user-menu-info_stats_role");
 const uidInfo = document.getElementById("user-menu-info_stats_uid");
 const statusInfo = document.getElementById("user-menu-info_stats_status");
 const logoutButton = document.getElementById("logout-btn");
+
 if(logoutButton){
     logoutButton.addEventListener("click", async () => {
         logoutUser();
@@ -30,14 +32,16 @@ async function testSupabaseConnection() {
         return;
     }
     try {
-        const { data, error } = await db.from('users').select('*');
+        const userId = session.user.id;
+        const { data, error } = await db.from('users').select('*').eq('id', userId).single();
         if (error) {
             console.error("Ошибка при подключении к Supabase:", error);
             return;
         }
         console.log("Подключение к Supabase успешно. Данные из таблицы Users:", data);
-        emailInfo.textContent = "email: " +  data[0].email;
-        uidInfo.textContent = "uid: " + data[0].id;
+        emailInfo.textContent = "email: " +  data.email;
+        uidInfo.textContent = "uid: " + data.id;
+        roleInfo.textContent = "role: " + data.user_role;
         statusInfo.textContent = "status: Подключение к Supabase успешно.";
     } catch (err) {
         console.error("Произошла ошибка при тестировании подключения к Supabase:", err);

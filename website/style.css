@@ -6,6 +6,14 @@ body{
     font-family: Arial, Helvetica, sans-serif;
     background-color: antiquewhite;
 }
+header{
+    padding: 20px;
+    background-color: rgb(0, 10, 124);
+    color: rgb(255, 255, 255);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
 #register-menu{
     display: flex;
@@ -30,14 +38,6 @@ body{
     text-decoration: underline;
 }
 
-header{
-    padding: 20px;
-    background-color: rgb(0, 10, 124);
-    color: antiquewhite;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
 
 .container{
     padding: 20px;
@@ -94,10 +94,75 @@ button{
     max-width: 300px;
 }
 
-
-
-
-
+/*Сетка для logged.html и подобных */
+#grid-container{
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    grid-template-areas: "side-menu grid-container-main";
+    min-height: 100vh;
+}
+.grid-container-main{
+    grid-area: grid-container-main;
+    padding: 20px;
+}
+.side-menu{
+    grid-area: side-menu;
+    background-color: rgb(0, 10, 124);
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    gap: 0px;
+}
+.side-menu_btn{
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    color: rgb(255, 255, 255);
+}
+.side-menu_btn:hover{
+    background-color: rgb(0, 0, 0);
+}
+.user-menu-info_stats{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: rgb(255, 253, 253);
+    border-radius: 10px;
+    padding: 20px;
+    gap: 10px;
+}
 .hidden{
     display: none;
+}
+
+
+/* user-table.html */
+#user-table{
+    width: 100%;
+    border-collapse: collapse;
+}
+#user-table td{
+    border: 1px solid rgb(0, 0, 0);
+    padding: 10px;
+    background-color: rgb(255, 255, 255);
+    transition: 0.3s ease-out;
+}
+#user-table td:hover{
+    background-color: rgb(165, 172, 255);
+    transition: 0.3s ease-out;
+}
+#user-table th{
+    border: 1px solid rgb(0, 0, 0);
+    padding: 10px;
+    background-color: rgb(165, 172, 255);
+}
+.user-table_redact-btn{
+    background-color: rgb(188, 220, 255);
+    color: rgb(0,0,0);
+    border: none;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    transition: 0.3s ease-out;
 }

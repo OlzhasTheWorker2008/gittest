@@ -7,17 +7,28 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="register-menu">
-        <div id="user-menu-info_stats" class="registration">
-            <h3>Информация о пользователе</h3>
-            <p id="user-menu-info_stats_status"></p>
-            <p id="user-menu-info_stats_email"></p>
-            <p id="user-menu-info_stats_uid"></p>
-            <button id="logout-btn">Выход</button>
+    <header>
+        <h1>Добро пожаловать на страницу пользователя</h1>
+    </header>
+    <div id="grid-container">
+        <div class=" grid-container-main">
+            <div class = "user-menu-info_stats">
+                <h3>Информация о пользователе</h3>
+                <p id="user-menu-info_stats_status"></p>
+                <p id="user-menu-info_stats_email"></p>
+                <p id="user-menu-info_stats_role"></p>
+                <p id="user-menu-info_stats_uid"></p>
+                <button id="logout-btn">Выход</button>
+            </div>
+        </div>
+        <div class="side-menu side-menu-closed">
+            <button class="side-menu_btn" id="side-menu_profile">Профиль</button>
+            <button class="side-menu_btn forAdmin" id="side-menu_users-table">Все пользователи</button>
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script type="module" src="script-log-test.js"></script>
+    <script type="module" src="scripts/script-log-test.js"></script>
+    <script type="module" src="scripts/script-check-role.js"></script>
 </body>
 </html>

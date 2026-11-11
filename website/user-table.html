@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Добро пожаловать на страницу таблиц</h1>
+    </header>
+    <div id="grid-container">
+        <div id="grid-container-main">
+            <div class="gcm_table-container">
+                <table id="user-table">
+                    <thread>
+                        <tr id="user-table-header">
+                            <th>#num</th>
+                            <th>uid</th>
+                            <th>email</th>
+                            <th>role</th>
+                            <th>created_at</th>
+                            <th></th>
+                        </tr>
+                    </thread>
+                    <tbody id="user-table-body">
+
+                    </tbody>
+                </table>
+            </div>
+            <div id="gcm_filters">
+                
+            </div>
+        </div>
+        <div class="side-menu side-menu-closed">
+            <button class="side-menu_btn" id="side-menu_profile">Профиль</button>
+            <button class="side-menu_btn forAdmin" id="side-menu_users-table">Все пользователи</button>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="scripts/script.js"></script>
+    <script type="module" src="scripts/script-check-role.js"></script>
+    <script type="module" src="scripts/script_users_info_loader.js"></script>
+</body>
+</html>
