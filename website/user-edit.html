@@ -13,24 +13,35 @@
     <div id="grid-container">
         <div class=" grid-container-main">
             <div class = "user-menu-edit_container">
-                <form id="ume_form">
+                <form id="ume_form" class="ume_box">
+                    <h3>Информация о пользователе</h3>
                     <label id="ume_email">Тут email</label><br>
                     <label id="ume_created_at">Тут дата создания</label><br>
                     <label id="ume_uid">Тут uid</label><br>
                     <label id="ume_role">Тут роль</label><br>
-                    <label> Новая роль: </label>
-                    <select id="ume_newRole">
-                        <option value="guest">guest</option>
-                        <option value="worker">worker</option>
-                        <option value="admin">admin</option>
-                    </select><br>
-                    <button type="submit" id="ume_submit">Изменить</button>
+                    <div>
+                        <label> Новая роль: </label>
+                        <select id="ume_newRole">
+                            <option value="guest">guest</option>
+                            <option value="worker">worker</option>
+                            <option value="admin">admin</option>
+                        </select><br>
+                    </div>
+                    <button type="submit" id="ume_form_submit">Изменить</button>
+                </form>
+                <form id="ume_task-system" class="ume_box">
+                    <h3>Назначить задание</h3>
+                    <input type="text" id="ume_task-system_title" placeholder="Титул задания" required>
+                    <textarea type="text" id="ume_task-system_desc" placeholder="Информация о задании" required></textarea>
+                    <label id="ume_task-system_caution">При добавлении задания его статус автоматически поставлен как "Незавершенно"</label>
+                    <button type="submit" id="ume_task-system_submit">Добавить</button>
                 </form>
             </div>
         </div>
         <div class="side-menu side-menu-closed">
             <button class="side-menu_btn" id="side-menu_profile">Профиль</button>
             <button class="side-menu_btn forAdmin" id="side-menu_users-table">Все пользователи</button>
+            <button class="side-menu_btn" id="side-menu_user-tasks">Доска заданий</button>
         </div>
     </div>
 

@@ -52,7 +52,9 @@ async function init() {
     const pagePermissions = {
         "user-table.html": ["admin"],
         "logged.html": ["admin", "worker", "guest"],
-        "user-edit.html": ["admin"]
+        "user-edit.html": ["admin"],
+        "user-tasks.html": ["admin", "worker"],
+        "users-tasks_edit.html": ["admin"]
     };
 
     const requiredRoles = pagePermissions[currentPage];
@@ -70,6 +72,7 @@ async function init() {
     // Обработчики кнопок
     const sidebtnUsersTable = document.getElementById("side-menu_users-table");
     const sidebtnProfile = document.getElementById("side-menu_profile");
+    const sideBtnUserTasks = document.getElementById("side-menu_user-tasks");
 
     if (sidebtnProfile) {
         sidebtnProfile.addEventListener("click", () => {
@@ -79,6 +82,11 @@ async function init() {
     if (sidebtnUsersTable) {
         sidebtnUsersTable.addEventListener("click", () => {
             window.location.href = "user-table.html";
+        });
+    }
+    if (sideBtnUserTasks) {
+        sideBtnUserTasks.addEventListener("click", () => {
+            window.location.href = "user-tasks.html";
         });
     }
 }

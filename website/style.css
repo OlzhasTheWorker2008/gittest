@@ -166,3 +166,73 @@ button{
     border-radius: 10px;
     transition: 0.3s ease-out;
 }
+
+
+/* user-edit.html */
+.user-menu-edit_container{
+    display: flex;
+    justify-content: center;
+    background-color: rgb(255, 253, 253);
+    border: black solid 1px;
+    border-radius: 10px;
+    padding: 20px;
+    gap: 10px;
+}
+.ume_box{
+    display: flex;
+    flex-direction: column;
+    border: black solid 1px;
+    padding: 20px;
+    max-width: fit-content;
+    gap: 5px;
+}
+#ume_task-system_desc{
+    padding-bottom: 150px;
+    box-sizing: border-box;
+}
+#ume_task-system_caution{
+    color: gray;
+    font-size: smaller;
+}
+.ume_box button{
+    padding: 10px;
+    min-width: fit-content;
+    max-width: 200px;
+}
+
+/* user-tasks.html */
+.task-board{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 10px;
+    border-radius: 10px;
+    padding: 20px;
+}
+.task-board_task{
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(255, 253, 253);
+    border: black solid 1px;
+    border-radius: 10px;
+    padding: 20px;
+    gap: 10px;
+}
+
+
+/** users-tasks_edit.html */
+#uts_task-system_desc{
+    padding-bottom: 150px;
+    box-sizing: border-box;
+}
+#uts_task-system_comment{
+    padding-bottom: 150px;
+    box-sizing: border-box;
+}
+.uts_box{
+    display: flex;
+    flex-direction: column;
+    border: black solid 1px;
+    padding: 20px;
+    width: 1000px;
+    gap: 5px;
+}

@@ -79,3 +79,27 @@ if(document.querySelector("#ume_form")){
         }
     })
 }
+if(document.querySelector("#ume_task-system")){
+    document.querySelector("#ume_task-system").addEventListener("submit", async (e)=>{
+        e.preventDefault();
+        const title = document.getElementById("ume_task-system_title").value;
+        const description = document.getElementById("ume_task-system_desc").value;
+        const { data, error } = await db.from("user_tasks").insert({user_id: params.get('id'), task_title: title, task_desc: description, task_status: "Незавершенно"});
+        if(error){
+            console.error(error);
+            return;
+        }
+        else{
+            console.log("Добавлено успешно");
+        }
+    })
+}
+//Заметка на будущее.
+//Как делать систему прикрепления заданий на пользователя:
+//1. Отдельная таблица с заданиями, у каждого задания айди пользователя
+//2. Посылаем запрос, задание с айди пользователя
+//3. Пользователя открывает панель задания
+//4. Делается запрос, фильтруется по айди сессии
+//5. Грузит ВСЕ
+//6. Пользователь может изменять статус задания
+//7. Админ может смотреть ВСЕ задания, также менять статус и принимать их
