@@ -236,3 +236,39 @@ button{
     width: 1000px;
     gap: 5px;
 }
+
+.taskNotDone{
+    background-color: rgb(255, 174, 174);
+}
+.taskNotDone button{
+    background-color: rgb(193, 0, 0);
+}
+.taskPreparing{
+    background-color: rgb(255, 243, 174);
+}
+.taskPreparing button{
+    background-color: rgb(134, 130, 0);
+}
+.taskDone{
+    background-color: rgb(185, 255, 174);
+}
+.taskDone button{
+    background-color: rgb(0, 193, 32);
+}
+
+.task-board{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.task-board_column{
+    display: flex;
+    gap: 10px;
+}
+.task-board_task{
+    max-width: 300px;
+}
+.task-board_notask{
+    color: gray;
+    font-size: smaller;
+}

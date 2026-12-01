@@ -3,6 +3,22 @@ import { userRole } from "./script-check-role.js";
 const params = new URLSearchParams(window.location.search);
 
 let taskBoard;
+const baseTaskFiller = `
+            <h2>Завершенные задания</h2>
+            <div class="task-board_done task-board_column"></div>
+            <h2>Обновленные задания</h2>
+            <div class="task-board_updated task-board_column"></div>
+            <h2>Задания без вердикта</h2>
+            <div class="task-board_verdictless task-board_column"></div>
+            <h2>Незавершенные задания</h2>
+            <div class="task-board_undone task-board_column"></div>
+            <h2>Отправленные на проверку задания</h2>
+            <div class="task-board_sent task-board_column"></div>
+            <h2>В работе</h2>
+            <div class="task-board_working task-board_column"></div>
+            <h2>Отклоненные задания</h2>
+            <div class="task-board_declined task-board_column"></div>`
+            
 if(document.querySelector(".task-board")){
     taskBoard = document.querySelector(".task-board");
     loadTasksOnMain();
@@ -27,14 +43,28 @@ async function loadTasksOnMain() {
             return;
         }
         taskBoard.innerHTML = "";
-        tasks.forEach(task => {
+        taskBoard.innerHTML += baseTaskFiller;
+        const tasksDone = taskBoard.querySelector(".task-board_done");
+        const tasksUpdated = taskBoard.querySelector(".task-board_updated");
+        const tasksVerdictless = taskBoard.querySelector(".task-board_verdictless");
+        const tasksUndone = taskBoard.querySelector(".task-board_undone");
+        const tasksSent = taskBoard.querySelector(".task-board_sent");
+        const tasksWorking = taskBoard.querySelector(".task-board_working");
+        const tasksDeclined = taskBoard.querySelector(".task-board_declined");
+        const allTasksCategory = taskBoard.querySelectorAll(".task-board_column");
+        for(const task of tasks){
             const con = document.createElement("div");
             con.classList.add("task-board_task")
             con.innerHTML = `
                 <h3>${task.id}.${task.task_title}</h3>
                 <p>${task.created_at}</p><br>
                 <p>${task.task_desc}</p><br>
-                <p>${task.task_status}</p>`
+                <p>${task.task_status}</p>
+                <div class="task-board_task_files">
+                    <label for="fileInput" class="task-board_task_files_upload">Выбрать файлы</label>
+                    <input type="file" class="fileInput" multiple accept=".txt,.pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,.svg,.ppt,.pptx"/>
+                    <label>Файлы:</label><br>
+                </div>`
             con.innerHTML+=`
                 <div>
                     <p>Изменить статус: </p>
@@ -44,6 +74,10 @@ async function loadTasksOnMain() {
                         <option value="Отправлено на проверку">Отправлено на проверку</option>
                     </select>
                 </div>`
+
+            const fileCon = con.querySelector(".task-board_task_files")
+            await loadTaskFile(task.id, fileCon);
+
             if(task.task_comment){
                 con.innerHTML+=`<p>Комментарий: <br> ${task.task_comment}</p>`
             }
@@ -51,7 +85,42 @@ async function loadTasksOnMain() {
                 con.innerHTML+=`<p>Вердикт: ${task.task_verdict}</p>`
             }
             con.innerHTML+=`<button class="task-board_task_confirm">Обновить</button>`
-            taskBoard.append(con);
+            
+            
+            con.classList.add("task-board_task")
+            if(task.task_status === "Незавершенно" || task.task_status === "Не принят")
+                con.classList.add("taskNotDone")
+            if(task.task_status === "Отправлено на проверку")
+                con.classList.add("taskPreparing")
+            if(task.task_verdict === "выполнено"){
+                con.classList.add("taskDone")
+            }
+
+            con.querySelector(".fileInput").addEventListener('change', async (event)=>{
+                await uploadTaskFiles(event.target.files, task.id, task.user_id)
+                event.target.value = "";
+            })
+            if(task.task_verdict === "выполнено")
+                tasksDone.append(con.cloneNode(true));
+            else if(task.task_verdict === "обновлено")
+                tasksUpdated.append(con.cloneNode(true));
+            else if(task.task_verdict === "отсутствует")
+                tasksVerdictless.append(con.cloneNode(true));
+
+            if(task.task_status === "Незавершенно")
+                tasksUndone.append(con.cloneNode(true));
+            else if(task.task_status === "Отправлено на проверку")
+                tasksSent.append(con.cloneNode(true));
+            else if(task.task_status === "В работе")
+                tasksWorking.append(con.cloneNode(true));
+            else if(task.task_status === "Не принят")
+                tasksDeclined.append(con.cloneNode(true));
+
+        };
+        allTasksCategory.forEach(category => {
+            if(category.children.length === 0){
+                category.innerHTML = `<h2 class="task-board_notask">Нет заданий</h2>`
+            }
         });
         if(tasks.length === 0){
             taskBoard.innerHTML = `<h2>На вас не назначено каких либо заданий</h2>`
@@ -66,18 +135,59 @@ async function loadTasksOnMain() {
             return;
         }
         taskBoard.innerHTML = "";
-        tasks.forEach(task => {
+        taskBoard.innerHTML += baseTaskFiller;
+        const tasksDone = taskBoard.querySelector(".task-board_done");
+        const tasksUpdated = taskBoard.querySelector(".task-board_updated");
+        const tasksVerdictless = taskBoard.querySelector(".task-board_verdictless");
+        const tasksUndone = taskBoard.querySelector(".task-board_undone");
+        const tasksSent = taskBoard.querySelector(".task-board_sent");
+        const tasksWorking = taskBoard.querySelector(".task-board_working");
+        const tasksDeclined = taskBoard.querySelector(".task-board_declined");
+        const allTasksCategory = taskBoard.querySelectorAll(".task-board_column");
+        for(const task of tasks){
             const tasksUser = users.find(user => user.id === task.user_id);
             const con = document.createElement("div");
             con.classList.add("task-board_task")
+            if(task.task_status === "Незавершенно" || task.task_status === "Не принят")
+                con.classList.add("taskNotDone")
+            if(task.task_status === "Отправлено на проверку")
+                con.classList.add("taskPreparing")
+            if(task.task_verdict === "выполнено"){
+                con.classList.add("taskDone")
+            }
+
             con.innerHTML = `
                 <h3>${task.id}.${task.task_title}</h3>
                 <h4>Записано на ${tasksUser.email}</h4>
                 <p>${task.created_at}</p><br>
                 <p>${task.task_desc}</p><br>
-                <p>${task.task_status}</p>
+                <p>Статус: ${task.task_status}</p>
+                <p>Вердикт: ${task.task_verdict}</p>
+                <div class="task-board_task_files"></div>
                 <button class="task-board_task_redact">Редактировать</button>`
-            taskBoard.append(con);
+
+            const fileCon = con.querySelector(".task-board_task_files")
+            await loadTaskFile(task.id, fileCon); 
+            if(task.task_verdict === "выполнено")
+                tasksDone.append(con.cloneNode(true));
+            else if(task.task_verdict === "обновлено")
+                tasksUpdated.append(con.cloneNode(true));
+            else if(task.task_verdict === "отсутствует")
+                tasksVerdictless.append(con.cloneNode(true));
+
+            if(task.task_status === "Незавершенно")
+                tasksUndone.append(con.cloneNode(true));
+            else if(task.task_status === "Отправлено на проверку")
+                tasksSent.append(con.cloneNode(true));
+            else if(task.task_status === "В работе")
+                tasksWorking.append(con.cloneNode(true));
+            else if(task.task_status === "Не принят")
+                tasksDeclined.append(con.cloneNode(true));
+        };
+        allTasksCategory.forEach(category => {
+            if(category.children.length === 0){
+                category.innerHTML = `<h2 class="task-board_notask">Нет заданий</h2>`
+            }
         });
     }
 
@@ -147,4 +257,50 @@ async function loadTaskEditor(){
             }
         }
     })
+}
+
+async function uploadTaskFiles(files, taskId, taskUploader){
+    for(const file of files){
+        const fileExtension = file.name.split('.').pop();
+        const filePath = `${taskId}/${crypto.randomUUID()}-${fileExtension}`;
+        const {data, error} = await db.storage.from('task_documents').upload(filePath, file);
+        if(error){
+            console.error(error)
+            return;
+        }
+        const {error: dbErr} = await db.from("task_files")
+            .insert({file_name: file.name, 
+                    file_path: data.path, 
+                    file_type: file.type, 
+                    task_id: taskId, 
+                    file_uploader: taskUploader})
+        if (dbErr) {
+            console.error(dbErr);
+        }
+        console.log("Отправлено");
+    }
+}
+
+async function loadTaskFile(taskId, fileCon){
+    const {data: taskFiles, error} = await db.storage.from("task_documents").list(`${taskId}`)
+    if(error){
+        console.log(error)
+    }
+
+    if(taskFiles){
+        for(const file of taskFiles){
+            const filePath = `${taskId}/${file.name}`
+            console.log(filePath);
+            const {data, error} = await db.storage.from("task_documents").createSignedUrl(filePath, 3600, {download: true});
+            if(error){
+                console.log("199", error);
+                continue;
+            }
+            const link = document.createElement('a');
+            link.href = data.signedUrl;
+            link.textContent = `${file.name}`;
+            link.download = `${file.name}`
+            fileCon.appendChild(link); fileCon.appendChild(document.createElement("br")); 
+        }
+    }
 }
